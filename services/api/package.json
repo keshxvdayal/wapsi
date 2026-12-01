@@ -1,0 +1,42 @@
+{
+  "name": "@wapsi/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "openapi": "tsx scripts/openapi.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/swagger": "^9.5.0",
+    "@fastify/swagger-ui": "^5.2.0",
+    "@fastify/type-provider-typebox": "^5.1.0",
+    "@sinclair/typebox": "^0.34.0",
+    "@wapsi/billing": "workspace:*",
+    "@wapsi/config": "workspace:*",
+    "@wapsi/db": "workspace:*",
+    "@wapsi/loyalty-engine": "workspace:*",
+    "@wapsi/messaging": "workspace:*",
+    "@wapsi/pos-adapters": "workspace:*",
+    "bullmq": "^5.56.0",
+    "fastify": "^5.4.0",
+    "fflate": "^0.8.2",
+    "ioredis": "^5.6.0",
+    "pg": "^8.16.0",
+    "prom-client": "^15.1.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0",
+    "tsup": "^8.5.0"
+  }
+}

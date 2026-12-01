@@ -1,0 +1,21 @@
+{
+  "name": "@wapsi/messaging",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./calculators": "./src/calculators.ts"
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@wapsi/config": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.1.0",
+    "@vitest/coverage-v8": "^3.2.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Wapsi Counter",
+  "short_name": "Counter",
+  "start_url": "/counter",
+  "scope": "/counter",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#0c625b",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

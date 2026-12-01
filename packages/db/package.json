@@ -1,0 +1,22 @@
+{
+  "name": "@wapsi/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "setup": "tsx src/cli.ts setup",
+    "migrate": "tsx src/cli.ts migrate",
+    "seed": "tsx src/cli.ts seed",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "pg": "^8.16.0",
+    "@wapsi/config": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}
