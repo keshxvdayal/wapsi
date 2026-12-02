@@ -38,5 +38,11 @@
   "devDependencies": {
     "@types/pg": "^8.15.0",
     "tsup": "^8.5.0"
+  },
+  "exports": {
+    "./embedded": {
+      "types": "./src/embedded.ts",
+      "default": "./dist/embedded.js"
+    }
   }
 }

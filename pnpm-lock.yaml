@@ -73,6 +73,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@wapsi/api':
+        specifier: workspace:*
+        version: link:../../services/api
       '@wapsi/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n

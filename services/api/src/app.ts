@@ -68,7 +68,7 @@ const httpDuration = new client.Histogram({
 });
 let defaultMetrics = false;
 
-export async function buildApp(deps: AppDeps, opts: { logger?: boolean } = {}): Promise<FastifyInstance> {
+export async function buildApp(deps: AppDeps, opts: { logger?: boolean; docs?: boolean } = {}): Promise<FastifyInstance> {
   if (!defaultMetrics) {
     client.collectDefaultMetrics();
     defaultMetrics = true;
@@ -117,7 +117,8 @@ export async function buildApp(deps: AppDeps, opts: { logger?: boolean } = {}): 
       },
     },
   });
-  await app.register(swaggerUi, { routePrefix: "/docs" });
+  // Interactive docs serve static files from node_modules; skipped when embedded in a serverless function.
+  if (opts.docs !== false) await app.register(swaggerUi, { routePrefix: "/docs" });
 
   app.decorateRequest("auth", null);
   app.addHook("onRequest", async (req) => {

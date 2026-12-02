@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
+    "build": "pnpm --filter @wapsi/api build && next build",
     "start": "next start -p 3000",
     "typecheck": "tsc -p . --noEmit"
   },
   "dependencies": {
+    "@wapsi/api": "workspace:*",
     "@wapsi/i18n": "workspace:*",
     "@wapsi/loyalty-engine": "workspace:*",
     "@wapsi/sdk": "workspace:*",
