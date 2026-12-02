@@ -13,3 +13,4 @@ exports/
 *.crt
 .env.*
 !.env.example
+demo-screenshots/

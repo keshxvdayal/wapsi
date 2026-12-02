@@ -22,6 +22,13 @@ import { Paise, Uuid, type App } from "./types.js";
  */
 export const CLAIM_SOURCE = "qr_claim";
 export const CLAIM_TTL_MS = 10 * 60_000;
+/**
+ * DEMO ONLY: a static, reusable QR (no expiry, no single use). Every scan creates a fresh bill,
+ * so the fraud velocity rule still holds repeat scans by the same guest. Swap back to the
+ * one-time QR before real use.
+ */
+export const STATIC_NONCE = "static";
+const isStatic = (c: Claim) => c.nonce === STATIC_NONCE;
 
 interface Claim {
   tenantId: string;
@@ -54,14 +61,22 @@ export async function claimRoutes(app: App, deps: AppDeps) {
   const limit = { config: { rateLimit: { max: deps.cfg.rateLimit.publicPerMinute, timeWindow: "1 minute" } } };
 
   // ---------- staff side (counter) ----------
-  app.post("/counter/claims", { schema: { tags: ["bills"], body: Type.Object({ outletId: Uuid, totalPaise: Paise }) } }, async (req) => {
+  app.post("/counter/claims", { schema: { tags: ["bills"], body: Type.Object({ outletId: Uuid, totalPaise: Type.Optional(Paise), static: Type.Optional(Type.Boolean()) }) } }, async (req) => {
     const ctx = tenantCtx(req, "bills.write");
     assertOutletAccess(ctx, req.body.outletId);
-    const exists = await withTenant(db, ctx.tenantId, (tx) => tx.query("select 1 from outlets where id = $1 and deleted_at is null", [req.body.outletId]));
-    if (!exists.rowCount) throw notFound("Outlet not found");
-    const claim: Claim = { tenantId: ctx.tenantId, outletId: req.body.outletId, totalPaise: req.body.totalPaise, nonce: randomBytes(8).toString("hex"), expiresAt: Date.now() + CLAIM_TTL_MS, userId: ctx.userId! };
+    const totalPaise = await withTenant(db, ctx.tenantId, async (tx) => {
+      const exists = await tx.query("select 1 from outlets where id = $1 and deleted_at is null", [req.body.outletId]);
+      if (!exists.rowCount) throw notFound("Outlet not found");
+      if (req.body.totalPaise) return req.body.totalPaise;
+      if (!req.body.static) throw badRequest("amount_required", "Enter the bill amount");
+      // Static demo QR without an amount: use the programme's own minimum bill so the visit qualifies.
+      const prog = await activeProgramForOutlet(tx, req.body.outletId, new Date());
+      return prog?.rules.earn.minBillPaise ?? 0;
+    });
+    const stat = req.body.static === true;
+    const claim: Claim = { tenantId: ctx.tenantId, outletId: req.body.outletId, totalPaise, nonce: stat ? STATIC_NONCE : randomBytes(8).toString("hex"), expiresAt: stat ? 0 : Date.now() + CLAIM_TTL_MS, userId: ctx.userId! };
     const token = signClaim(deps.cfg.tokenSecret, claim);
-    return { nonce: claim.nonce, url: `${deps.cfg.publicWebUrl}/c/${token}`, expiresAt: new Date(claim.expiresAt).toISOString() };
+    return { nonce: claim.nonce, static: stat, url: `${deps.cfg.publicWebUrl}/c/${token}`, expiresAt: stat ? null : new Date(claim.expiresAt).toISOString() };
   });
 
   /** Counter polls this to show "✓ Neha got a stamp" once the guest has scanned. */
@@ -90,16 +105,17 @@ export async function claimRoutes(app: App, deps: AppDeps) {
       const o = await tx.query<{ name: string }>("select name from outlets where id = $1 and deleted_at is null", [c.outletId]);
       if (!o.rows[0]) throw notFound("This QR code isn't valid");
       const org = await tx.query<{ name: string }>("select name from organizations where id = $1", [c.tenantId]);
-      const used = await tx.query("select 1 from bills where outlet_id = $1 and source = $2 and external_id = $3", [c.outletId, CLAIM_SOURCE, externalId(c.nonce)]);
+      const used = isStatic(c) ? { rowCount: 0 } : await tx.query("select 1 from bills where outlet_id = $1 and source = $2 and external_id = $3", [c.outletId, CLAIM_SOURCE, externalId(c.nonce)]);
       const prog = await activeProgramForOutlet(tx, c.outletId, new Date());
       return {
         restaurant: org.rows[0]?.name ?? "",
         outlet: o.rows[0].name,
         totalPaise: c.totalPaise,
+        static: isStatic(c),
         unit: prog ? unitKind(prog.rules) : null,
         stampsPerVisit: prog?.rules.earn.stampsPerVisit ?? null,
         signupBonus: prog?.rules.bonuses.signup ?? 0,
-        expired: Date.now() > c.expiresAt,
+        expired: !isStatic(c) && Date.now() > c.expiresAt,
         used: Boolean(used.rowCount),
         noticeVersion: CONSENT_NOTICE_VERSION,
         notice:
@@ -125,7 +141,9 @@ export async function claimRoutes(app: App, deps: AppDeps) {
       },
     },
     async (req) => {
-      const c = parseClaim(deps.cfg.tokenSecret, req.params.token);
+      const parsed = parseClaim(deps.cfg.tokenSecret, req.params.token);
+      // A static QR is reusable: give each scan its own nonce, i.e. its own bill.
+      const c = isStatic(parsed) ? { ...parsed, nonce: randomBytes(8).toString("hex"), expiresAt: Infinity } : parsed;
       if (Date.now() > c.expiresAt) throw new AppError(410, "claim_expired", "This QR code has expired. Ask the staff to show a new one.");
       const phone = toE164(req.body.phone);
       if (!phone) throw badRequest("invalid_phone", "Enter a valid mobile number");
