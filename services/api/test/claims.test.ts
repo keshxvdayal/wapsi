@@ -20,6 +20,20 @@ async function newClaim(totalPaise = 25000) {
 const claim = (token: string, body: object) => call(env.app, null, "POST", `/v1/public/claim/${token}`, body);
 
 describe("scan-to-collect stamps", () => {
+  it("DEMO static QR: reusable, never expires, each scan is its own bill", async () => {
+    const c = await ok(call(env.app, S, "POST", "/v1/counter/claims", { outletId: S.outletId, static: true }));
+    expect(c.static).toBe(true);
+    expect(c.expiresAt).toBeNull();
+    const token = tokenOf(c.url);
+    const info = await ok(call(env.app, null, "GET", `/v1/public/claim/${token}`));
+    expect(info).toMatchObject({ static: true, expired: false, used: false, totalPaise: 15000 }); // café minimum bill
+    const a = await ok(claim(token, { phone: phone(), acceptRewardsMessages: true }));
+    const b = await ok(claim(token, { phone: phone(), acceptRewardsMessages: true }));
+    expect(a.earned).toBe(1);
+    expect(b.earned).toBe(1);
+    expect(b.alreadyClaimed).toBe(false);
+  });
+
   it("shows the guest what they're collecting", async () => {
     const c = await newClaim();
     const info = await ok(call(env.app, null, "GET", `/v1/public/claim/${c.token}`));

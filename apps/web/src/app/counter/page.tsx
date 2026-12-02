@@ -68,17 +68,17 @@ export default function Counter() {
   const [planId, setPlanId] = useState("");
   const [payBy, setPayBy] = useState<"upi" | "cash" | "card">("upi");
   // Scan-to-collect: a one-time QR for this bill that the guest scans with their phone.
-  const [scan, setScan] = useState<{ nonce: string; url: string; expiresAt: string; amount: number } | null>(null);
+  // DEMO: the QR is static (reusable, never expires). Each scan adds a stamp for that guest.
+  const [scan, setScan] = useState<{ nonce: string; url: string; expiresAt: string | null; amount: number | null } | null>(null);
   const [scanDone, setScanDone] = useState<{ guestName: string | null; earned: number; unit: string | null } | null>(null);
   const [scanBusy, setScanBusy] = useState(false);
 
   async function startScan() {
-    const paise = Math.round(Number(amount) * 100);
-    if (!paise) return setError("Enter the bill amount");
+    const paise = Math.round(Number(amount) * 100) || null;
     setScanBusy(true);
     setError(null);
     try {
-      const c = await api.post<{ nonce: string; url: string; expiresAt: string }>("/counter/claims", { outletId, totalPaise: paise });
+      const c = await api.post<{ nonce: string; url: string; expiresAt: string | null }>("/counter/claims", { outletId, static: true, ...(paise ? { totalPaise: paise } : {}) });
       setScanDone(null);
       setScan({ ...c, amount: paise });
     } catch (err) {
@@ -89,15 +89,16 @@ export default function Counter() {
   }
 
   useEffect(() => {
-    if (!scan || scanDone) return;
+    if (!scan || scanDone || !scan.expiresAt) return; // static QR: nothing to poll
+    const expiresAt = scan.expiresAt;
     const id = setInterval(async () => {
-      if (Date.now() > Date.parse(scan.expiresAt)) return clearInterval(id);
+      if (Date.now() > Date.parse(expiresAt)) return clearInterval(id);
       try {
         const st = await api.get<{ claimed: boolean; guestName?: string | null; earned?: number; unit?: string | null }>(`/counter/claims/${scan.nonce}?outletId=${outletId}`);
         if (st.claimed) {
           const who = st.guestName ?? "Guest";
           setScanDone({ guestName: who, earned: st.earned ?? 0, unit: st.unit ?? null });
-          setRecent((x) => [{ at: Date.now(), name: who, amount: scan.amount, earned: st.earned ?? 0 }, ...x].slice(0, 8));
+          setRecent((x) => [{ at: Date.now(), name: who, amount: scan.amount ?? 0, earned: st.earned ?? 0 }, ...x].slice(0, 8));
         }
       } catch {
         /* keep polling; the guest may still be typing */
@@ -449,8 +450,8 @@ export default function Counter() {
                 {t("counter.record")}
               </Button>
               {!digits && (
-                <Button type="button" variant="secondary" size="lg" loading={scanBusy} disabled={!amount} onClick={startScan} icon={<QrCode className="size-5" />} className="h-12">
-                  Guest scans QR instead
+                <Button type="button" variant="secondary" size="lg" loading={scanBusy} onClick={startScan} icon={<QrCode className="size-5" />} className="h-12">
+                  Show stamp QR
                 </Button>
               )}
             </form>
@@ -484,16 +485,14 @@ export default function Counter() {
             Ask every guest: &ldquo;Can I add your number for rewards?&rdquo; It takes 5 seconds and they get a joining bonus today.
           </div>
         </aside>
-            <Modal open={Boolean(scan)} onClose={closeScan} title={scanDone ? "Collected" : "Ask the guest to scan"} footer={<Button variant={scanDone ? "primary" : "secondary"} onClick={closeScan}>{scanDone ? "Next guest" : "Cancel"}</Button>}>
+            <Modal open={Boolean(scan)} onClose={closeScan} title={scanDone ? "Collected" : "Ask the guest to scan"} footer={<Button variant={scanDone ? "primary" : "secondary"} onClick={closeScan}>{scanDone ? "Next guest" : "Close"}</Button>}>
         {scan && !scanDone && (
           <div className="flex flex-col items-center gap-3 text-center">
             <QrImage url={scan.url} size={240} label="Scan to collect your reward" />
             <p className="text-sm text-stone-600">
-              Bill of <strong>{rupees(scan.amount)}</strong>. The guest scans with their phone camera and enters their number. Works once, for 10 minutes.
+              {scan.amount ? <>Bill of <strong>{rupees(scan.amount)}</strong>. </> : null}The guest scans with their phone camera, enters their number and gets a stamp.
             </p>
-            <p className="flex items-center gap-2 text-xs text-stone-500">
-              <span className="size-2 animate-pulse rounded-full bg-brand-500" /> Waiting for the guest…
-            </p>
+            <p className="text-xs text-stone-500">Demo QR: reusable and never expires. Screenshot or print it.</p>
           </div>
         )}
         {scanDone && (

@@ -14,6 +14,7 @@ interface Info {
   restaurant: string;
   outlet: string;
   totalPaise: number;
+  static: boolean;
   unit: "points" | "stamps" | "paise" | null;
   stampsPerVisit: number | null;
   signupBonus: number;
@@ -71,7 +72,7 @@ export default function Collect() {
         </div>
         <div className="mx-auto mt-6 max-w-md">
           {d ? <h1 className="font-display text-6xl">{restaurant}</h1> : <Skeleton className="h-12 w-48 bg-white/20" />}
-          <p className="mt-1 text-white/85">{d ? `${t("collect.title")}: ${rupees(d.totalPaise)} bill` : " "}</p>
+          <p className="mt-1 text-white/85">{d ? (d.static ? t("collect.title") : `${t("collect.title")}: ${rupees(d.totalPaise)} bill`) : " "}</p>
         </div>
       </div>
 

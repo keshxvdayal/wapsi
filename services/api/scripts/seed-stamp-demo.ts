@@ -4,15 +4,16 @@
  * Same owner as the main demo (demo@wapsi.example): switch restaurants from the sidebar.
  *
  *   pnpm --filter @wapsi/api seed:stamp-demo
- * Idempotent: does nothing if the café already exists. Synthetic data only.
+ * Idempotent and resumable: re-running fills in anything missing. Synthetic data only.
  */
-import { createPool } from "@wapsi/db";
+import { createPool, withSystem } from "@wapsi/db";
 import { FakeProvider } from "@wapsi/messaging";
 import { buildApp } from "../src/app.js";
 import { loadConfig } from "../src/config.js";
 import { LogNotifier, makeProviderFor } from "../src/deps.js";
 
-const NAME = "Brew & Batter Café (DEMO)";
+const NAME = "Waffle Some Currency (DEMO)";
+const OLD_NAMES = ["Brew & Batter Café (DEMO)"];
 const FIRST = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Isha", "Vivaan", "Anaya", "Arjun", "Sara", "Reyansh", "Tara", "Neel", "Kiara", "Dev", "Myra", "Yash", "Zoya", "Kunal", "Riya"];
 const LAST = ["Malhotra", "Bose", "Chopra", "Iyer", "Gill", "Kapoor", "Sethi", "Rao"];
 const DAY = 86_400_000;
@@ -33,18 +34,26 @@ async function main() {
   const { devCode } = (await app.inject({ method: "POST", url: "/v1/auth/otp/request", payload: { email: "demo@wapsi.example" } })).json();
   const v = await app.inject({ method: "POST", url: "/v1/auth/otp/verify", payload: { email: "demo@wapsi.example", code: devCode } });
   const cookie = String(v.headers["set-cookie"]).split(";")[0]!;
-  const memberships = v.json().memberships as { org_name: string }[];
-  if (memberships.some((m) => m.org_name === NAME)) {
-    console.log(`${NAME} already exists.`);
-    await app.close();
-    await db.end();
-    return;
+  const memberships = v.json().memberships as { tenant_id: string; org_name: string }[];
+  const existing = memberships.find((m) => m.org_name === NAME || OLD_NAMES.includes(m.org_name));
+  if (existing && existing.org_name !== NAME) {
+    // Renamed demo café: update in place rather than creating a second one (seed-only convenience).
+    await withSystem(db, (tx) => tx.query("update organizations set name = $2 where id = $1", [existing.tenant_id, NAME]));
+    console.log(`Renamed "${existing.org_name}" → "${NAME}".`);
   }
-
-  const org = await call("POST", "/v1/orgs", { name: NAME, outletName: "Hauz Khas", city: "New Delhi", stateCode: "07" }, cookie);
-  await call("PUT", `/v1/outlets/${org.outletId}`, { address: "Hauz Khas Village, New Delhi", googleReviewUrl: "https://g.page/r/demo-brew-batter/review" }, cookie);
-  const prog = await call("POST", "/v1/programs", { brandId: org.brandId, templateId: "cafe", name: "Coffee Card" }, cookie);
-  await call("POST", `/v1/programs/${prog.id}/publish`, { effectiveFrom: new Date(Date.now() - 120 * DAY).toISOString() }, cookie);
+  let org: { outletId: string };
+  if (existing) {
+    // Resume: bills below use fixed idempotency keys, so re-running only fills in what's missing.
+    await call("POST", "/v1/auth/switch", { tenantId: existing.tenant_id }, cookie);
+    org = { outletId: (await call("GET", "/v1/org", undefined, cookie)).outlets[0].id };
+    console.log(`${NAME} exists; filling in any missing bills.`);
+  } else {
+    const created = await call("POST", "/v1/orgs", { name: NAME, outletName: "Hauz Khas", city: "New Delhi", stateCode: "07" }, cookie);
+    await call("PUT", `/v1/outlets/${created.outletId}`, { address: "Hauz Khas Village, New Delhi", googleReviewUrl: "https://g.page/r/demo-waffle-some-currency/review" }, cookie);
+    const prog = await call("POST", "/v1/programs", { brandId: created.brandId, templateId: "cafe", name: "Waffle Card" }, cookie);
+    await call("POST", `/v1/programs/${prog.id}/publish`, { effectiveFrom: new Date(Date.now() - 120 * DAY).toISOString() }, cookie);
+    org = created;
+  }
 
   // 36 guests part-way through their cards (1–6 visits, days apart so fraud rules don't hold them).
   let bills = 0;
@@ -66,6 +75,9 @@ async function main() {
     }
   }
   console.log(`${NAME}: ${bills} bills for 36 guests on the stamp card.`);
+  // DEMO: one static, reusable QR link that stamps the scanner's card (see STATIC_NONCE in claims.ts).
+  const qr = await call("POST", "/v1/counter/claims", { outletId: org.outletId, static: true }, cookie);
+  console.log(`Static stamp QR link (turn into a QR or open on a phone): ${qr.url}`);
   await app.close();
   await db.end();
 }
