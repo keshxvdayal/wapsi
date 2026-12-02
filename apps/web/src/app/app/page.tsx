@@ -115,14 +115,14 @@ export default function Overview() {
       <Suspense>
         <Welcome />
       </Suspense>
-      <section className="animate-rise relative mb-6 overflow-hidden rounded-3xl bg-brand-950 p-6 text-white shadow-lift sm:p-8">
+      <section className="animate-rise relative mb-6 overflow-hidden rounded-3xl bg-cocoa-950 p-6 text-white shadow-lift sm:p-8">
         <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
         <div aria-hidden className="absolute -top-24 -right-16 size-80 rounded-full bg-brand-400/30 blur-3xl" />
         <div aria-hidden className="absolute -bottom-28 left-1/3 size-72 rounded-full bg-saffron-500/15 blur-3xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm text-white/60">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}</p>
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{greeting()}</h1>
+            <h1 className="font-display mt-1 text-6xl sm:text-7xl">{greeting()}</h1>
             <p className="mt-2 max-w-md text-sm text-white/70">Here&apos;s how {session.org.name.replace(" (DEMO)", "")} is doing. Every number compares with the previous {days} days.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 [&_select]:bg-white/10 [&_select]:text-white [&_select]:ring-white/15 [&_[role=radiogroup]]:bg-white/10 [&_[role=radio]]:text-white/70 [&_[aria-checked=true]]:!bg-white [&_[aria-checked=true]]:!text-stone-900">

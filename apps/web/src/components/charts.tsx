@@ -7,8 +7,8 @@ import { cx } from "@wapsi/ui";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 
 export const PALETTE = {
-  brand: "#0f7f63",
-  brandSoft: "#72d2b4",
+  brand: "#c8202a",
+  brandSoft: "#f09d97",
   saffron: "#f59e0b",
   sky: "#0ea5e9",
   rose: "#e11d48",

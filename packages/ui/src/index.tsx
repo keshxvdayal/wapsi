@@ -30,10 +30,10 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const BTN: Record<ButtonVariant, string> = {
   primary:
-    "bg-linear-to-b from-brand-500 to-brand-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_rgb(13_102_81/0.7)] hover:from-brand-500 hover:to-brand-800 active:translate-y-px disabled:from-stone-300 disabled:to-stone-300 disabled:text-stone-500 disabled:shadow-none",
+    "bg-brand-600 text-white font-semibold shadow-[0_6px_16px_-8px_rgb(200_32_42/0.7)] hover:bg-brand-700 active:translate-y-px disabled:bg-stone-300 disabled:text-stone-500 disabled:shadow-none",
   secondary: "bg-white text-stone-800 ring-1 ring-inset ring-stone-200 shadow-xs hover:bg-stone-50 hover:ring-stone-300 disabled:text-stone-400",
   ghost: "text-stone-700 hover:bg-stone-100 disabled:text-stone-400",
-  danger: "bg-linear-to-b from-red-500 to-red-700 text-white shadow-[0_8px_20px_-8px_rgb(185_28_28/0.6)] hover:to-red-800 disabled:from-stone-300 disabled:to-stone-300",
+  danger: "bg-white text-red-700 font-semibold ring-1 ring-inset ring-red-300 hover:bg-red-50 disabled:text-stone-400 disabled:ring-stone-200",
   subtle: "bg-brand-50 text-brand-800 ring-1 ring-inset ring-brand-100 hover:bg-brand-100 disabled:text-stone-400",
 };
 const SIZE: Record<ButtonSize, string> = { sm: "h-9 px-3.5 text-sm gap-1.5 rounded-lg", md: "h-10 px-4 text-sm gap-2 rounded-xl", lg: "h-12 px-6 text-base gap-2 rounded-xl" };
@@ -96,8 +96,8 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: Re
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <div className="mb-2 text-xs font-semibold tracking-widest text-brand-600 uppercase">{eyebrow}</div>}
-        <h1 className="text-3xl font-semibold tracking-tight text-stone-950">{title}</h1>
+        {eyebrow && <div className="eyebrow mb-1 text-brand-600">{eyebrow}</div>}
+        <h1 className="font-display text-5xl text-stone-950 sm:text-6xl">{title}</h1>
         {description && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-stone-600">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -376,7 +376,7 @@ export function Skeleton({ className }: { className?: string }) {
 export function EmptyState({ title, body, action, icon }: { title: ReactNode; body?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-dashed border-stone-300 bg-white/70 px-6 py-14 text-center">
-      {icon && <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_24px_-10px_rgb(13_102_81/0.7)]">{icon}</div>}
+      {icon && <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_24px_-10px_rgb(200_32_42/0.6)]">{icon}</div>}
       <p className="font-medium text-stone-900">{title}</p>
       {body && <p className="mt-1 max-w-md text-sm text-stone-500">{body}</p>}
       {action && <div className="mt-5">{action}</div>}

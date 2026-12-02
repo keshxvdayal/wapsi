@@ -77,7 +77,7 @@ export default function WalletPage() {
         <LocaleToggle />
       </header>
 
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-600 via-brand-700 to-brand-900 p-6 text-white shadow-xl">
+      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-600 via-brand-700 to-cocoa-900 p-6 text-white shadow-xl">
         <div className="absolute -top-16 -right-16 size-48 rounded-full bg-white/10" />
         <div className="absolute -bottom-20 -left-10 size-40 rounded-full bg-saffron-400/20" />
         <div className="relative flex items-center justify-between gap-4">

@@ -116,7 +116,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     );
 
   const sidebar = (
-    <div className="relative flex h-full flex-col overflow-hidden bg-brand-950 text-white">
+    <div className="relative flex h-full flex-col overflow-hidden bg-cocoa-950 text-white">
       <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-brand-500/25 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 size-72 rounded-full bg-saffron-500/10 blur-3xl" />
       <div className="relative flex h-18 items-center gap-3 px-5 pt-2">
@@ -255,7 +255,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                 )}
               </div>
-              <Link href="/counter" className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-4 text-sm font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_20px_-8px_rgb(13_102_81/0.7)] hover:to-brand-800 sm:inline-flex">
+              <Link href="/counter" className="hidden h-10 items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgb(200_32_42/0.7)] hover:bg-brand-700 sm:inline-flex">
                 <MonitorSmartphone className="size-4" /> Open counter
               </Link>
             </div>

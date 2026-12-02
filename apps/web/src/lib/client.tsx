@@ -107,14 +107,14 @@ export function timeAgo(d: string | Date | null | undefined): string {
 export const shortDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export const SEGMENT_COLORS: Record<string, string> = {
-  champions: "#0f7f63",
-  loyal: "#3db894",
+  champions: "#4a2e1b",
+  loyal: "#885228",
   new: "#0ea5e9",
   promising: "#7dd3fc",
   needs_attention: "#f59e0b",
   at_risk: "#f97316",
-  cant_lose: "#e11d48",
-  hibernating: "#a8a29e",
-  lost: "#d6d3d1",
+  cant_lose: "#c8202a",
+  hibernating: "#a8957f",
+  lost: "#d6c8b6",
   no_visits: "#c4b5fd",
 };

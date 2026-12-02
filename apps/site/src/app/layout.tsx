@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Amatic_SC, Poppins } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
 import { APP_URL } from "@/lib/data";
 import "./globals.css";
+
+const poppins = Poppins({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
+const amatic = Amatic_SC({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-amatic", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Wapsi: more regulars for restaurants, with numbers you can trust", template: "%s · Wapsi" },
@@ -20,12 +23,12 @@ const NAV = [
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${amatic.variable} ${GeistMono.variable}`}>
       <body className="flex min-h-dvh flex-col bg-white font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">
           Skip to content
         </a>
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-950/85 text-white backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-cocoa-950/85 text-white backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-brand-300 to-brand-600 text-sm font-bold text-white ring-1 ring-white/20">W</span>

@@ -37,7 +37,7 @@ function JoinInner() {
   const restaurant = info.data?.restaurant.replace(" (DEMO)", "");
   return (
     <main id="main" className="min-h-dvh bg-stone-100">
-      <div className="bg-linear-to-br from-brand-600 to-brand-900 px-4 pt-6 pb-20 text-white">
+      <div className="bg-linear-to-br from-brand-600 to-cocoa-900 px-4 pt-6 pb-20 text-white">
         <div className="mx-auto flex max-w-md items-center justify-between">
           <span className="text-xs font-semibold tracking-widest text-white/70 uppercase">{info.data?.outlet}</span>
           <div className="[&_button]:text-white">
@@ -45,7 +45,7 @@ function JoinInner() {
           </div>
         </div>
         <div className="mx-auto mt-6 max-w-md">
-          {info.data ? <h1 className="text-3xl font-bold">{restaurant}</h1> : <Skeleton className="h-9 w-48 bg-white/20" />}
+          {info.data ? <h1 className="font-display text-6xl">{restaurant}</h1> : <Skeleton className="h-9 w-48 bg-white/20" />}
           <p className="mt-1 text-white/85">{t("join.title")}: earn on every visit. No app needed.</p>
         </div>
       </div>
@@ -53,7 +53,10 @@ function JoinInner() {
         <form onSubmit={submit} className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-stone-200">
           {info.data && info.data.signupBonus > 0 && (
             <div className="flex items-center gap-3 rounded-xl bg-saffron-400/15 p-3 text-sm text-amber-900">
-              <Gift className="size-5 shrink-0" /> Join now and get <strong>{info.data.signupBonus} bonus</strong> on your first day{ref ? ", plus a friend's welcome gift" : ""}.
+              <Gift className="size-5 shrink-0" />
+              <span>
+                Join now and get <strong>{info.data.signupBonus} bonus</strong> on your first day{ref ? ", plus a friend's welcome gift" : ""}.
+              </span>
             </div>
           )}
           <Field label="Mobile number" htmlFor="p">

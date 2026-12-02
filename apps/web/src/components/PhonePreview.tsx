@@ -4,7 +4,7 @@ export function PhonePreview({ sender, body, footer }: { sender: string; body: s
   return (
     <div className="mx-auto w-full max-w-[280px] rounded-[2rem] bg-stone-900 p-2.5 shadow-xl">
       <div className="overflow-hidden rounded-[1.5rem] bg-[#efe9e1]">
-        <div className="flex items-center gap-2 bg-brand-800 px-4 py-3 text-white">
+        <div className="flex items-center gap-2 bg-cocoa-800 px-4 py-3 text-white">
           <span className="flex size-7 items-center justify-center rounded-full bg-white/20 text-xs font-semibold">{sender.slice(0, 1)}</span>
           <div className="min-w-0">
             <div className="truncate text-sm font-medium">{sender}</div>

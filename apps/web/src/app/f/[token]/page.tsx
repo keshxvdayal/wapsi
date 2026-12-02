@@ -54,7 +54,7 @@ export default function FeedbackForm() {
             <span className="flex size-16 items-center justify-center rounded-full bg-rose-50 text-rose-500">
               <Heart className="size-8 fill-current" />
             </span>
-            <h1 className="mt-4 text-2xl font-semibold">Thank you!</h1>
+            <h1 className="font-display mt-4 text-5xl">Thank you!</h1>
             <p className="mt-1 text-stone-600">{rating <= 3 ? `We're sorry it wasn't great. The ${restaurant} team reads every response and will do better.` : `The ${restaurant} team will be glad to hear it.`}</p>
             {done.reviewUrl && (
               <a href={done.reviewUrl} target="_blank" rel="noreferrer" className="mt-6 w-full">
@@ -68,7 +68,7 @@ export default function FeedbackForm() {
           <form onSubmit={submit} className="flex flex-col gap-5">
             <div className="text-center">
               {info.data ? <div className="text-xs font-semibold tracking-widest text-brand-700 uppercase">{restaurant}</div> : <Skeleton className="mx-auto h-4 w-32" />}
-              <h1 className="mt-2 text-2xl font-semibold">How was your visit?</h1>
+              <h1 className="font-display mt-2 text-5xl">How was your visit?</h1>
               {info.data && <p className="text-sm text-stone-500">{info.data.outlet}</p>}
             </div>
             <fieldset>

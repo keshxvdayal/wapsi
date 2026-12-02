@@ -15,7 +15,7 @@ interface Overview {
   recent: { id: string; plan_name: string; guest_id: string; guest_name: string | null; phone_last4: string; paid_paise: number; payment_method: string; ends_at: string; created_at: string }[];
 }
 
-const GRADIENTS = ["from-brand-600 to-brand-900", "from-amber-500 to-orange-700", "from-indigo-500 to-violet-800", "from-rose-500 to-pink-800"];
+const GRADIENTS = ["from-brand-600 to-cocoa-900", "from-amber-500 to-orange-700", "from-indigo-500 to-violet-800", "from-rose-500 to-pink-800"];
 
 export default function Memberships() {
   const session = useSession();

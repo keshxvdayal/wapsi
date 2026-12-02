@@ -251,7 +251,7 @@ export default function Counter() {
 
   return (
     <div className="min-h-dvh bg-stone-100">
-      <header className="sticky top-0 z-10 bg-brand-800 text-white">
+      <header className="sticky top-0 z-10 bg-cocoa-800 text-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-lg bg-white/15 text-sm font-bold">W</span>
@@ -428,7 +428,7 @@ export default function Counter() {
               </ul>
             )}
           </div>
-          <div className="rounded-2xl bg-brand-900 p-5 text-sm text-white/85">
+          <div className="rounded-2xl bg-cocoa-900 p-5 text-sm text-white/85">
             <div className="font-semibold text-white">Tip</div>
             Ask every guest: &ldquo;Can I add your number for rewards?&rdquo; It takes 5 seconds and they get a joining bonus today.
           </div>

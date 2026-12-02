@@ -53,7 +53,7 @@ export default function LoginPage() {
 
   return (
     <main id="main" className="grid min-h-dvh lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden bg-linear-to-br from-brand-700 via-brand-800 to-brand-950 p-12 text-white lg:flex lg:flex-col">
+      <section className="relative hidden overflow-hidden bg-linear-to-br from-brand-700 via-cocoa-800 to-cocoa-950 p-12 text-white lg:flex lg:flex-col">
         <div className="absolute -top-24 -right-24 size-96 rounded-full bg-white/5" />
         <div className="absolute bottom-0 left-1/3 size-72 rounded-full bg-saffron-400/10 blur-3xl" />
         <div className="relative flex items-center gap-2.5">
@@ -61,7 +61,7 @@ export default function LoginPage() {
           <span className="text-lg font-semibold">Wapsi</span>
         </div>
         <div className="relative mt-auto max-w-md">
-          <h1 className="text-4xl leading-tight font-semibold tracking-tight">More regulars. Numbers you can trust.</h1>
+          <h1 className="font-display text-7xl">More regulars. Numbers you can trust.</h1>
           <p className="mt-3 text-white/75">Loyalty, WhatsApp and feedback for restaurants, on top of any POS.</p>
           <ul className="mt-10 flex flex-col gap-5">
             {POINTS.map((p) => (
@@ -86,7 +86,7 @@ export default function LoginPage() {
           <LocaleToggle />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <h2 className="text-2xl font-semibold tracking-tight">{sent ? "Check your code" : t("login.title")}</h2>
+          <h2 className="font-display text-5xl">{sent ? "Check your code" : t("login.title")}</h2>
           <p className="mt-1 text-sm text-stone-600">{sent ? `We sent a 6-digit code to ${target}.` : t("login.subtitle")}</p>
           {!sent ? (
             <form onSubmit={send} className="mt-8 flex flex-col gap-4">
@@ -115,7 +115,7 @@ export default function LoginPage() {
             </form>
           )}
         </div>
-        <p className="text-center text-xs text-stone-400">Demo: run the demo seed and sign in as demo@wapsi.example</p>
+        <p className="text-center text-xs text-stone-400">Demo: sign in as demo@wapsi.example</p>
       </section>
     </main>
   );

@@ -28,7 +28,7 @@ export default async function Pricing() {
   return (
     <div>
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-10 text-center sm:px-6">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Simple, honest pricing</h1>
+        <h1 className="font-display text-6xl sm:text-7xl">Simple, honest pricing</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">Per outlet, per month, before 18% GST. Pay monthly with no lock-in, or yearly and get two months free. Message costs are shown below too, because they&apos;re usually the bigger number.</p>
       </section>
 
@@ -40,7 +40,7 @@ export default async function Pricing() {
             {plans.map((p) => {
               const featured = p.code === "core";
               return (
-                <div key={p.code} className={`relative flex flex-col rounded-2xl p-6 ${featured ? "bg-brand-950 text-white shadow-xl" : "bg-white ring-1 ring-stone-200"}`}>
+                <div key={p.code} className={`relative flex flex-col rounded-2xl p-6 ${featured ? "bg-cocoa-950 text-white shadow-xl" : "bg-white ring-1 ring-stone-200"}`}>
                   {featured && <span className="absolute -top-3 left-6 rounded-full bg-amber-400 px-3 py-0.5 text-xs font-semibold text-amber-950">Recommended</span>}
                   <h2 className="text-lg font-semibold">{p.name}</h2>
                   <p className={`mt-1 min-h-10 text-sm ${featured ? "text-white/70" : "text-stone-600"}`}>{p.description}</p>

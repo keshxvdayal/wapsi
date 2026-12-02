@@ -34,7 +34,7 @@ export default async function Home() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-brand-950 text-white">
+      <section className="relative overflow-hidden bg-cocoa-950 text-white">
         <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
         <div aria-hidden className="absolute -top-40 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-brand-500/30 blur-3xl" />
         <div aria-hidden className="absolute top-80 -right-40 size-96 rounded-full bg-saffron-500/15 blur-3xl" />
@@ -42,7 +42,7 @@ export default async function Home() {
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-brand-100 ring-1 ring-white/15 backdrop-blur">
             <ShieldCheck className="size-3.5" /> Honest pricing · your data · your WhatsApp number
           </span>
-          <h1 className="mx-auto mt-6 max-w-4xl text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="font-display mx-auto mt-6 max-w-4xl text-7xl sm:text-8xl lg:text-[9rem]">
             Turn first visits into <span className="bg-linear-to-r from-brand-200 via-brand-300 to-amber-300 bg-clip-text text-transparent">regulars</span>.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70 sm:text-xl">
@@ -92,7 +92,7 @@ export default async function Home() {
       <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6">
         <div className="max-w-2xl">
           <span className="text-sm font-semibold tracking-widest text-brand-600 uppercase">The product</span>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight">Everything to bring guests back, in one place</h2>
+          <h2 className="font-display mt-3 text-6xl sm:text-7xl">Everything to bring guests back, in one place</h2>
           <p className="mt-4 text-lg text-stone-600">Built for busy owners: plain language, every number explained, and it works on your phone.</p>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-5">
@@ -120,12 +120,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-brand-950 text-white">
+      <section className="relative overflow-hidden bg-cocoa-950 text-white">
         <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 py-24 sm:px-6 lg:grid-cols-2">
           <div>
             <span className="text-sm font-semibold tracking-widest text-brand-300 uppercase">At the counter and in their pocket</span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">Ten seconds for staff. Two taps for guests.</h2>
+            <h2 className="font-display mt-3 text-6xl sm:text-7xl">Ten seconds for staff. Two taps for guests.</h2>
             <p className="mt-4 text-lg text-white/70">Staff type a phone number and the bill amount. Guests see their points, next reward and invite link in a wallet opened straight from WhatsApp. No app, no password.</p>
             <ul className="mt-8 space-y-3 text-white/85">
               {["Works offline: bills sync when you're back", "Rewards need the guest's WhatsApp code", "Offer codes and memberships right at the till", "Hindi and English"].map((x) => (
@@ -177,7 +177,7 @@ export default async function Home() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <h2 className="text-3xl font-semibold tracking-tight">Simple pricing, monthly</h2>
+                <h2 className="font-display text-5xl">Simple pricing, monthly</h2>
                 <p className="mt-2 text-stone-600">Per outlet, before GST. Two months free if you pay yearly.</p>
               </div>
               <Link href="/pricing" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">
@@ -186,7 +186,7 @@ export default async function Home() {
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {plans.map((p) => (
-                <div key={p.code} className={`rounded-2xl p-6 ${p.code === "core" ? "bg-brand-950 text-white shadow-xl" : "bg-white ring-1 ring-stone-200"}`}>
+                <div key={p.code} className={`rounded-2xl p-6 ${p.code === "core" ? "bg-cocoa-950 text-white shadow-xl" : "bg-white ring-1 ring-stone-200"}`}>
                   <div className="font-semibold">{p.name}</div>
                   <div className="mt-3 text-4xl font-semibold tracking-tight">{rs(p.monthly_paise)}</div>
                   <div className={p.code === "core" ? "text-white/60" : "text-stone-500"}>per outlet / month</div>
@@ -201,7 +201,7 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-3">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
+            <h2 className="font-display text-5xl">Questions</h2>
             <p className="mt-3 text-stone-600">We&apos;re new, so there are no customer stories yet. When restaurants share results, we&apos;ll publish them with the method used.</p>
             <div className="mt-6 rounded-2xl bg-stone-50 p-5 ring-1 ring-stone-200">
               <div className="text-sm font-semibold">Not built yet</div>
@@ -224,10 +224,10 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] bg-brand-950 px-8 py-16 text-center text-white">
+        <div className="relative overflow-hidden rounded-[2rem] bg-cocoa-950 px-8 py-16 text-center text-white">
           <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
           <div aria-hidden className="absolute -bottom-32 left-1/2 size-96 -translate-x-1/2 rounded-full bg-brand-500/40 blur-3xl" />
-          <h2 className="relative text-4xl font-semibold tracking-tight sm:text-5xl">Your next regular is at the counter today</h2>
+          <h2 className="font-display relative text-6xl sm:text-7xl">Your next regular is at the counter today</h2>
           <p className="relative mx-auto mt-4 max-w-lg text-white/70">Set up your rewards, enrol your first guest and see your numbers. No card, no lock-in.</p>
           <a href={`${APP_URL}/login`} className="relative mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-brand-900 hover:bg-brand-50">
             Create your free account <ArrowRight className="size-4" />

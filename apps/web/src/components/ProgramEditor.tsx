@@ -218,7 +218,7 @@ export function ProgramEditor({ rules, onChange, restaurant }: { rules: ProgramR
         </Card>
         {sim && (
           <>
-            <div className="rounded-2xl bg-linear-to-br from-brand-700 to-brand-900 p-5 text-white shadow-lg">
+            <div className="rounded-2xl bg-linear-to-br from-brand-700 to-cocoa-900 p-5 text-white shadow-lg">
               <div className="text-xs tracking-wide text-white/70 uppercase">{restaurant || "Your restaurant"} rewards</div>
               <div className="mt-3 text-3xl font-semibold tabular-nums">{sim.walletPreview.balanceLabel}</div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/20">

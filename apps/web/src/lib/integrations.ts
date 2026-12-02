@@ -31,7 +31,7 @@ export async function openRazorpay(opts: { keyId: string; orderId: string; amoun
       currency: "INR",
       name: opts.name,
       description: opts.description,
-      theme: { color: "#0f7f63" },
+      theme: { color: "#c8202a" },
       handler: (res: RazorpaySuccess) => resolve(res),
       modal: { ondismiss: () => reject(new Error("Payment cancelled")) },
     });

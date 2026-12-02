@@ -83,7 +83,7 @@ export default function Assistant() {
         description="Suggestions worked out from your own numbers, each with what it costs and what it could bring back. Nothing is sent or changed until you approve it."
       />
 
-      <section className="animate-rise relative mb-6 overflow-hidden rounded-3xl bg-linear-to-br from-brand-900 via-brand-950 to-stone-950 p-6 text-white shadow-lift sm:p-8">
+      <section className="animate-rise relative mb-6 overflow-hidden rounded-3xl bg-linear-to-br from-cocoa-900 via-cocoa-950 to-stone-950 p-6 text-white shadow-lift sm:p-8">
         <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_left,black,transparent_70%)]" />
         <div aria-hidden className="absolute -top-20 right-10 size-64 rounded-full bg-brand-400/25 blur-3xl" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">

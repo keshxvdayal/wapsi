@@ -2,30 +2,61 @@
 @source "../../../../packages/ui/src";
 
 @theme {
-  --color-brand-50: #edfaf5;
-  --color-brand-100: #d3f3e6;
-  --color-brand-200: #a9e6d0;
-  --color-brand-300: #72d2b4;
-  --color-brand-400: #3db894;
-  --color-brand-500: #1a9d7a;
-  --color-brand-600: #0f7f63;
-  --color-brand-700: #0d6651;
-  --color-brand-800: #0d5142;
-  --color-brand-900: #0b4337;
-  --color-brand-950: #052620;
+  /* Warm café theme: tomato red, chocolate & caramel on cream. */
+  --color-brand-50: #fdf3f2;
+  --color-brand-100: #fbe3e1;
+  --color-brand-200: #f7c7c3;
+  --color-brand-300: #f09d97;
+  --color-brand-400: #e5655d;
+  --color-brand-500: #dc3b37;
+  --color-brand-600: #c8202a;
+  --color-brand-700: #a81920;
+  --color-brand-800: #8a171c;
+  --color-brand-900: #72181c;
+  --color-brand-950: #3e0709;
+  /* Neutrals warmed toward cream / cocoa (overrides Tailwind's stone everywhere). */
+  --color-stone-50: #faf7f2;
+  --color-stone-100: #f3ede4;
+  --color-stone-200: #e8dfd2;
+  --color-stone-300: #d6c8b6;
+  --color-stone-400: #a8957f;
+  --color-stone-500: #7d6a57;
+  --color-stone-600: #5e4c3c;
+  --color-stone-700: #4a3a2d;
+  --color-stone-800: #33271e;
+  --color-stone-900: #1f1712;
+  --color-stone-950: #1a110b;
+  --color-cocoa-50: #f8f1ea;
+  --color-cocoa-100: #efe1d3;
+  --color-cocoa-200: #dfc3a7;
+  --color-cocoa-300: #c99c74;
+  --color-cocoa-400: #ad7647;
+  --color-cocoa-500: #885228;
+  --color-cocoa-600: #6e4120;
+  --color-cocoa-700: #4a2e1b;
+  --color-cocoa-800: #3a2415;
+  --color-cocoa-900: #2a1a0f;
+  --color-cocoa-950: #1c1009;
   --color-saffron-400: #fbbf24;
   --color-saffron-500: #f59e0b;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  --font-display: var(--font-amatic), var(--font-poppins), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --shadow-xs: 0 1px 2px 0 rgb(28 25 23 / 0.05);
-  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.04), 0 4px 16px -6px rgb(16 24 20 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(16 24 20 / 0.05), 0 16px 32px -12px rgb(16 24 20 / 0.16);
+  /* Squarer, crisper corners. */
+  --radius-md: 0.3rem;
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.65rem;
+  --radius-3xl: 0.85rem;
+  --shadow-xs: 0 1px 2px 0 rgb(42 26 15 / 0.06);
+  --shadow-card: 0 1px 2px rgb(42 26 15 / 0.05), 0 4px 16px -6px rgb(42 26 15 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(42 26 15 / 0.06), 0 16px 32px -12px rgb(42 26 15 / 0.20);
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-float: float 6s ease-in-out infinite;
 }
 
 html { -webkit-text-size-adjust: 100%; }
-body { @apply bg-stone-50 text-stone-900 antialiased; font-feature-settings: "cv11", "ss01"; }
+body { @apply bg-stone-50 text-stone-900 antialiased;  }
 :focus-visible { outline-offset: 2px; }
 ::selection { background: var(--color-brand-200); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -35,8 +66,12 @@ body { @apply bg-stone-50 text-stone-900 antialiased; font-feature-settings: "cv
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .bg-mesh {
   background:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(26 157 122 / 0.10), transparent 60%),
-    radial-gradient(50rem 26rem at 95% -5%, rgb(245 158 11 / 0.08), transparent 60%),
+    radial-gradient(60rem 30rem at 10% -10%, rgb(200 32 42 / 0.07), transparent 60%),
+    radial-gradient(50rem 26rem at 95% -5%, rgb(136 82 40 / 0.08), transparent 60%),
     var(--color-stone-50);
 }
 .bg-grid { background-image: linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px); background-size: 32px 32px; }
+
+/* Display type: tall hand-lettered caps for page titles and heroes. */
+.font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; line-height: 0.95; }
+.eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }

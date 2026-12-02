@@ -104,7 +104,7 @@ export default function Onboarding() {
         )}
         {step === 1 && (
           <div className="mx-auto max-w-lg">
-            <h1 className="text-3xl font-semibold tracking-tight">{t("onboard.title")}</h1>
+            <h1 className="font-display text-5xl">{t("onboard.title")}</h1>
             <p className="mt-2 text-stone-600">Three quick steps. You can change everything later.</p>
             <form onSubmit={createOrg} className="mt-8 flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
               <Field label="Restaurant name" htmlFor="name">
@@ -133,7 +133,7 @@ export default function Onboarding() {
 
         {step === 2 && (
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">What kind of place is {org.name}?</h1>
+            <h1 className="font-display text-5xl">What kind of place is {org.name}?</h1>
             <p className="mt-2 text-stone-600">Pick the closest starting point. Every number is editable on the next step.</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {PROGRAM_TEMPLATES.map((tpl) => {
@@ -162,7 +162,7 @@ export default function Onboarding() {
 
         {step === 3 && rules && (
           <div className="pb-24">
-            <h1 className="text-3xl font-semibold tracking-tight">Check the numbers</h1>
+            <h1 className="font-display text-5xl">Check the numbers</h1>
             <p className="mt-2 mb-8 text-stone-600">Try a bill on the right to see exactly what guests get, and what it costs you.</p>
             <ProgramEditor rules={rules} onChange={setRules} restaurant={org.name} />
             <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 backdrop-blur">
