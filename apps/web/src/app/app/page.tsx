@@ -55,7 +55,7 @@ function SetupChecklist() {
   const team = useApi<{ members: unknown[] }>("/team");
   const steps = [
     { done: Boolean(programs.data?.programs.some((p) => p.status === "live")), label: "Publish a rewards program", href: "/app/program" },
-    { done: Boolean(guests.data?.items.length), label: "Enrol your first guest at the counter", href: "/counter" },
+    { done: Boolean(guests.data?.items.length), label: "Enrol your first guest at the counter", href: "/app/counter" },
     { done: Boolean(wa.data?.accounts.some((a) => a.status === "connected")), label: "Connect WhatsApp", href: "/app/settings?tab=whatsapp" },
     { done: (team.data?.members.length ?? 0) > 1, label: "Invite your counter staff", href: "/app/settings?tab=team" },
   ];

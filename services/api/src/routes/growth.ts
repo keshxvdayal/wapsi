@@ -1,3 +1,4 @@
+import { webBase } from "../lib/web-url.js";
 import { Type } from "@sinclair/typebox";
 import { toE164 } from "@wapsi/config";
 import { signToken, withTenant } from "@wapsi/db";
@@ -107,8 +108,8 @@ export async function growthRoutes(app: App, deps: AppDeps) {
     const s = deps.cfg.tokenSecret;
     return {
       outlet,
-      joinUrl: `${deps.cfg.publicWebUrl}/join/${signToken(`join:${ctx.tenantId}:${req.params.id}`, s)}`,
-      feedbackUrl: `${deps.cfg.publicWebUrl}/f/${signToken(`feedback:${ctx.tenantId}:${req.params.id}`, s)}`,
+      joinUrl: `${webBase(req, deps.cfg)}/join/${signToken(`join:${ctx.tenantId}:${req.params.id}`, s)}`,
+      feedbackUrl: `${webBase(req, deps.cfg)}/f/${signToken(`feedback:${ctx.tenantId}:${req.params.id}`, s)}`,
     };
   });
 

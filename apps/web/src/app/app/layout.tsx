@@ -12,6 +12,7 @@ import {
   MessageSquareHeart,
   MonitorSmartphone,
   PieChart,
+  QrCode,
   Receipt,
   Search,
   Send,
@@ -98,6 +99,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     {
       title: "Operations",
       items: [
+        { href: "/app/counter", label: "Counter", icon: MonitorSmartphone },
+        { href: "/app/qr", label: "Stamp QR", icon: QrCode },
         { href: "/app/program", label: "Rewards program", icon: Award },
         { href: "/app/bills", label: "Bills", icon: Receipt, badge: alerts.held },
         { href: "/app/insights", label: "Insights", icon: ChartNoAxesCombined },
@@ -273,7 +276,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                 )}
               </div>
-              <Link href="/counter" className="hidden h-10 items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgb(200_32_42/0.7)] hover:bg-brand-700 sm:inline-flex">
+              <Link href="/app/counter" className="hidden h-10 items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgb(200_32_42/0.7)] hover:bg-brand-700 sm:inline-flex">
                 <MonitorSmartphone className="size-4" /> Open counter
               </Link>
             </div>
@@ -291,12 +294,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {[
             { href: "/app", label: "Home", icon: LayoutDashboard },
             { href: "/app/guests", label: "Guests", icon: Users },
-            { href: "/counter", label: "Counter", icon: MonitorSmartphone },
+            { href: "/app/counter", label: "Counter", icon: MonitorSmartphone },
             { href: "/app/campaigns", label: "Campaigns", icon: Send },
             { href: "/app/feedback", label: "Feedback", icon: MessageSquareHeart },
           ].map((n) => (
-            <Link key={n.href} href={n.href} className={cx("flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium", n.href === "/counter" ? "text-brand-700" : isActive(n.href) ? "text-brand-700" : "text-stone-500")}>
-              {n.href === "/counter" ? (
+            <Link key={n.href} href={n.href} className={cx("flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium", n.href === "/app/counter" ? "text-brand-700" : isActive(n.href) ? "text-brand-700" : "text-stone-500")}>
+              {n.href === "/app/counter" ? (
                 <span className="-mt-5 flex size-12 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg ring-4 ring-white">
                   <n.icon className="size-5" />
                 </span>

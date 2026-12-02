@@ -1,3 +1,4 @@
+import { webBase } from "../lib/web-url.js";
 import { randomBytes } from "node:crypto";
 import { Type } from "@sinclair/typebox";
 import { toE164 } from "@wapsi/config";
@@ -76,7 +77,7 @@ export async function claimRoutes(app: App, deps: AppDeps) {
     const stat = req.body.static === true;
     const claim: Claim = { tenantId: ctx.tenantId, outletId: req.body.outletId, totalPaise, nonce: stat ? STATIC_NONCE : randomBytes(8).toString("hex"), expiresAt: stat ? 0 : Date.now() + CLAIM_TTL_MS, userId: ctx.userId! };
     const token = signClaim(deps.cfg.tokenSecret, claim);
-    return { nonce: claim.nonce, static: stat, url: `${deps.cfg.publicWebUrl}/c/${token}`, expiresAt: stat ? null : new Date(claim.expiresAt).toISOString() };
+    return { nonce: claim.nonce, static: stat, url: `${webBase(req, deps.cfg)}/c/${token}`, expiresAt: stat ? null : new Date(claim.expiresAt).toISOString() };
   });
 
   /** Counter polls this to show "✓ Neha got a stamp" once the guest has scanned. */
@@ -152,7 +153,7 @@ export async function claimRoutes(app: App, deps: AppDeps) {
         const used = await tx.query<{ guest_id: string | null }>("select guest_id from bills where outlet_id = $1 and source = $2 and external_id = $3", [c.outletId, CLAIM_SOURCE, externalId(c.nonce)]);
         const existing = await findGuestByPhone(tx, phone);
         if (used.rows[0]) {
-          if (existing && used.rows[0].guest_id === existing.id) return { walletUrl: `${deps.cfg.publicWebUrl}/w/${walletToken(deps.cfg.tokenSecret, c.tenantId, existing.id)}`, earned: 0, bonus: 0, balance: null, held: null, alreadyClaimed: true };
+          if (existing && used.rows[0].guest_id === existing.id) return { walletUrl: `${webBase(req, deps.cfg)}/w/${walletToken(deps.cfg.tokenSecret, c.tenantId, existing.id)}`, earned: 0, bonus: 0, balance: null, held: null, alreadyClaimed: true };
           throw new AppError(409, "claim_used", "This QR code has already been used.");
         }
         if (!existing && req.body.acceptRewardsMessages !== true) throw new AppError(422, "consent_required", "First time here? Tick the box to join rewards.");
@@ -181,7 +182,7 @@ export async function claimRoutes(app: App, deps: AppDeps) {
           },
         );
         if (r.replayed && r.guestId !== existing?.id) throw new AppError(409, "claim_used", "This QR code has already been used.");
-        return { walletUrl: `${deps.cfg.publicWebUrl}/w/${walletToken(deps.cfg.tokenSecret, c.tenantId, r.guestId!)}`, earned: r.earned, bonus: r.bonus, balance: r.balance, held: r.held, alreadyClaimed: false };
+        return { walletUrl: `${webBase(req, deps.cfg)}/w/${walletToken(deps.cfg.tokenSecret, c.tenantId, r.guestId!)}`, earned: r.earned, bonus: r.bonus, balance: r.balance, held: r.held, alreadyClaimed: false };
       });
     },
   );

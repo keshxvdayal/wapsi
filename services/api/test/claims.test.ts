@@ -20,6 +20,15 @@ async function newClaim(totalPaise = 25000) {
 const claim = (token: string, body: object) => call(env.app, null, "POST", `/v1/public/claim/${token}`, body);
 
 describe("scan-to-collect stamps", () => {
+  it("QR and wallet links point at the site the person is on, not a stale PUBLIC_WEB_URL", async () => {
+    const c = await ok(call(env.app, S, "POST", "/v1/counter/claims", { outletId: S.outletId, static: true }, { origin: "https://wapsi-six.vercel.app" }));
+    expect(c.url.startsWith("https://wapsi-six.vercel.app/c/")).toBe(true);
+    const r = await ok(call(env.app, null, "POST", `/v1/public/claim/${tokenOf(c.url)}`, { phone: phone(), acceptRewardsMessages: true }, { referer: "https://wapsi-six.vercel.app/c/x" }));
+    expect(r.walletUrl.startsWith("https://wapsi-six.vercel.app/w/")).toBe(true);
+    const bad = await ok(call(env.app, S, "POST", "/v1/counter/claims", { outletId: S.outletId, static: true }, { origin: "javascript:alert(1)" }));
+    expect(bad.url.startsWith("http")).toBe(true);
+  });
+
   it("DEMO static QR: reusable, never expires, each scan is its own bill", async () => {
     const c = await ok(call(env.app, S, "POST", "/v1/counter/claims", { outletId: S.outletId, static: true }));
     expect(c.static).toBe(true);

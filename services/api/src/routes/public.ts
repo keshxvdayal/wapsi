@@ -1,3 +1,4 @@
+import { webBase } from "../lib/web-url.js";
 import { Type } from "@sinclair/typebox";
 import { toE164 } from "@wapsi/config";
 import { signToken, verifyToken, withTenant } from "@wapsi/db";
@@ -64,7 +65,7 @@ export async function publicRoutes(app: App, deps: AppDeps) {
         ref.rows[0]?.enabled && code.rows[0]?.referral_code && outlet.rows[0]
           ? {
               code: code.rows[0].referral_code,
-              url: `${deps.cfg.publicWebUrl}/join/${signToken(`join:${tenantId}:${outlet.rows[0].id}`, deps.cfg.tokenSecret)}?ref=${code.rows[0].referral_code}`,
+              url: `${webBase(req, deps.cfg)}/join/${signToken(`join:${tenantId}:${outlet.rows[0].id}`, deps.cfg.tokenSecret)}?ref=${code.rows[0].referral_code}`,
               friendBonus: ref.rows[0].referee_bonus,
               yourBonus: ref.rows[0].referrer_bonus,
             }
@@ -146,7 +147,7 @@ export async function publicRoutes(app: App, deps: AppDeps) {
           outletId,
           referralCode: req.body.ref ?? null,
         });
-        return { joined: true, bonus: r.bonus, walletUrl: `${deps.cfg.publicWebUrl}/w/${walletToken(deps.cfg.tokenSecret, tenantId, r.guest.id)}` };
+        return { joined: true, bonus: r.bonus, walletUrl: `${webBase(req, deps.cfg)}/w/${walletToken(deps.cfg.tokenSecret, tenantId, r.guest.id)}` };
       });
     },
   );
