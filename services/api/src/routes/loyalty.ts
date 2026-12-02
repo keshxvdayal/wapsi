@@ -1,3 +1,4 @@
+import { webBase } from "../lib/web-url.js";
 import { Type } from "@sinclair/typebox";
 import { toE164 } from "@wapsi/config";
 import { withTenant } from "@wapsi/db";
@@ -179,7 +180,7 @@ export async function loyaltyRoutes(app: App, deps: AppDeps) {
     return withTenant(db, ctx.tenantId, async (tx) => {
       const brandId = req.query.brandId ?? (await tx.query<{ id: string }>("select id from brands order by created_at limit 1")).rows[0]?.id ?? null;
       const p = await guestProfile(tx, req.params.id, brandId, ctx.role === "owner" || ctx.role === "brand_manager");
-      return { ...p, walletUrl: p.guest.erased ? null : `${deps.cfg.publicWebUrl}/w/${walletToken(deps.cfg.tokenSecret, ctx.tenantId, req.params.id)}` };
+      return { ...p, walletUrl: p.guest.erased ? null : `${webBase(req, deps.cfg)}/w/${walletToken(deps.cfg.tokenSecret, ctx.tenantId, req.params.id)}` };
     });
   });
 

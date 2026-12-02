@@ -1,3 +1,4 @@
+import { webBase } from "../lib/web-url.js";
 import { Type } from "@sinclair/typebox";
 import { encryptPII, lookupHash, randomToken, sha256, signToken, withTenant } from "@wapsi/db";
 import { listAdapters } from "@wapsi/pos-adapters";
@@ -84,7 +85,7 @@ export async function orgRoutes(app: App, deps: AppDeps) {
       if (!(await tx.query("select 1 from outlets where id = $1", [req.params.id])).rowCount) throw notFound("Outlet not found");
     });
     const token = signToken(`join:${ctx.tenantId}:${req.params.id}`, deps.cfg.tokenSecret);
-    return { url: `${deps.cfg.publicWebUrl}/join/${token}`, token };
+    return { url: `${webBase(req, deps.cfg)}/join/${token}`, token };
   });
 
   // ---------- team ----------

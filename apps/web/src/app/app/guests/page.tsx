@@ -186,7 +186,7 @@ function GuestsInner() {
       </div>
 
       {list.data && items.length === 0 ? (
-        <EmptyState icon={<Users className="size-6" />} title={search || segment ? "No guests match" : "No guests yet"} body={search || segment ? "Try a different search or segment." : "Guests appear here when you record a bill with a phone number, or when they scan your table QR."} action={!search && !segment ? <Link href="/counter"><Button>Open counter</Button></Link> : undefined} />
+        <EmptyState icon={<Users className="size-6" />} title={search || segment ? "No guests match" : "No guests yet"} body={search || segment ? "Try a different search or segment." : "Guests appear here when you record a bill with a phone number, or when they scan your table QR."} action={!search && !segment ? <Link href="/app/counter"><Button>Open counter</Button></Link> : undefined} />
       ) : (
         <Card padded={false}>
           <Table>
