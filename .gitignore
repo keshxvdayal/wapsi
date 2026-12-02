@@ -11,3 +11,5 @@ exports/
 .env.production
 .env.*.local
 *.crt
+.env.*
+!.env.example
