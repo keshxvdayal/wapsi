@@ -9,6 +9,12 @@ export interface ApiConfig {
   cookieSecure: boolean;
   /** Return OTPs in API responses. Never true in production. */
   exposeDevOtp: boolean;
+  /**
+   * Demo mode (no SMS/email provider yet): sign-in codes for THESE emails/phones only are shown on
+   * screen, and counter redemption codes are shown to signed-in staff. Empty = off. Everyone else
+   * gets no code, so they cannot sign in. Remove before real customers use the system.
+   */
+  demoLoginTargets: string[];
   publicWebUrl: string;
   supplierStateCode: string;
   invoicePrefix: string;
@@ -29,6 +35,10 @@ export function loadConfig(overrides: Partial<ApiConfig> = {}): ApiConfig {
     tokenSecret: requireEnv("TOKEN_SECRET", "dev-token-secret-change-me"),
     cookieSecure: prod,
     exposeDevOtp: !prod && process.env.EXPOSE_DEV_OTP !== "false",
+    demoLoginTargets: (process.env.DEMO_LOGIN_EMAILS ?? "")
+      .split(",")
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean),
     publicWebUrl: process.env.PUBLIC_WEB_URL ?? "http://localhost:3000",
     supplierStateCode: process.env.BILLING_SUPPLIER_STATE ?? "29",
     invoicePrefix: process.env.INVOICE_PREFIX ?? "WP",

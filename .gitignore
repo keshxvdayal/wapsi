@@ -8,3 +8,6 @@ coverage
 *.log
 exports/
 .next-dev
+.env.production
+.env.*.local
+*.crt

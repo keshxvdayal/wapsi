@@ -104,7 +104,7 @@ export default function LoginPage() {
               <Field label={t("login.code")} htmlFor="code">
                 <Input id="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required autoFocus className="h-14 text-center text-2xl tracking-[0.5em]" />
               </Field>
-              {devCode && <Notice tone="warn" title="Development mode">Your code is {devCode}. In production it&apos;s sent by email or SMS.</Notice>}
+              {devCode && <Notice tone="warn" title="Demo mode">Your code is {devCode}. SMS and email delivery are being connected; once live, the code arrives on your phone.</Notice>}
               {error && <Notice tone="bad">{error}</Notice>}
               <Button size="lg" loading={busy} disabled={code.length !== 6}>
                 {t("login.verify")}

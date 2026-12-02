@@ -1,5 +1,6 @@
 import pg from "pg";
 import { readdir, readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -18,8 +19,34 @@ pg.types.setTypeParser(1700, (v) => Number(v));
 export type Db = pg.Pool;
 export type Tx = pg.PoolClient;
 
+/**
+ * TLS for hosted Postgres whose certificate comes from a private CA (e.g. Supabase Root 2021 CA).
+ * DATABASE_CA_CERT holds the PEM itself (multi-line, or with literal "\n") or a path to a .crt file.
+ * When set, the server certificate and hostname are fully verified against that CA.
+ * Remove any `sslmode` from DATABASE_URL: pg lets URL parameters override this setting.
+ */
+export function sslFromEnv(env: NodeJS.ProcessEnv = process.env): pg.PoolConfig["ssl"] {
+  const ca = env.DATABASE_CA_CERT?.trim();
+  if (!ca) return undefined;
+  const pem = ca.includes("BEGIN CERTIFICATE") ? ca.replace(/\\n/g, "\n") : readFileSync(ca, "utf8");
+  return { ca: pem, rejectUnauthorized: true };
+}
+
 export function createPool(connectionString = process.env.DATABASE_URL ?? "postgres://localhost:5432/wapsi_dev", max = 20): Db {
-  return new pg.Pool({ connectionString, max, application_name: "wapsi" });
+  const ssl = sslFromEnv();
+  assertEncrypted(connectionString, ssl);
+  return new pg.Pool({ connectionString, max, application_name: "wapsi", ssl });
+}
+
+/** In production, refuse to talk to a remote database without TLS (guest data would cross the network in plaintext). */
+export function assertEncrypted(connectionString: string, ssl: pg.PoolConfig["ssl"], env: NodeJS.ProcessEnv = process.env): void {
+  if (env.NODE_ENV !== "production" || ssl) return;
+  const url = new URL(connectionString);
+  const local = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || url.hostname.endsWith(".internal");
+  const mode = url.searchParams.get("sslmode");
+  if (!local && (!mode || mode === "disable" || mode === "prefer" || mode === "allow")) {
+    throw new Error("DATABASE_URL points at a remote host without TLS. Set DATABASE_CA_CERT (preferred) or sslmode=verify-full.");
+  }
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

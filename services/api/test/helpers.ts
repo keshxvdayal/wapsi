@@ -3,7 +3,7 @@ import type { FastifyInstance, LightMyRequestResponse } from "fastify";
 import { createPool, type Db } from "@wapsi/db";
 import { FakeProvider } from "@wapsi/messaging";
 import { buildApp } from "../src/app.js";
-import { loadConfig } from "../src/config.js";
+import { loadConfig, type ApiConfig } from "../src/config.js";
 import { LogNotifier, makeProviderFor, type AppDeps } from "../src/deps.js";
 import { TEST_DB_URL } from "./global-setup.js";
 
@@ -16,8 +16,8 @@ export interface TestEnv {
   close: () => Promise<void>;
 }
 
-export async function makeEnv(): Promise<TestEnv> {
-  const cfg = loadConfig({ databaseUrl: TEST_DB_URL, exposeDevOtp: true, redisUrl: null, tokenSecret: "test-secret", meta: { appId: null, appSecret: "meta-secret", graphVersion: "v23.0", verifyToken: "vt" } });
+export async function makeEnv(overrides: Partial<ApiConfig> = {}): Promise<TestEnv> {
+  const cfg = loadConfig({ databaseUrl: TEST_DB_URL, exposeDevOtp: true, redisUrl: null, tokenSecret: "test-secret", meta: { appId: null, appSecret: "meta-secret", graphVersion: "v23.0", verifyToken: "vt" }, ...overrides });
   const db = createPool(TEST_DB_URL, 40);
   const fake = new FakeProvider();
   const enqueued: TestEnv["enqueued"] = [];

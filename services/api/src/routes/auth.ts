@@ -32,7 +32,8 @@ export async function authRoutes(app: App, deps: AppDeps) {
     const code = numericOtp();
     await sys.createOtp(deps.db, targetHash, sha256(code));
     await deps.notifier.sendLoginOtp(t.value, code);
-    return { sent: true, ...(deps.cfg.exposeDevOtp ? { devCode: code } : {}) };
+    const showCode = deps.cfg.exposeDevOtp || deps.cfg.demoLoginTargets.includes(t.value);
+    return { sent: true, ...(showCode ? { devCode: code } : {}) };
   });
 
   app.post(

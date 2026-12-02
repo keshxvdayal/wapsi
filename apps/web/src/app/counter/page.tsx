@@ -458,7 +458,7 @@ export default function Counter() {
         {redemption ? (
           <div className="flex flex-col gap-2">
             <Input aria-label="Code" inputMode="numeric" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} className="h-14 text-center text-3xl tracking-[0.5em]" autoFocus />
-            {redemption.devOtp && <p className="text-center text-xs text-amber-700">Development mode: code is {redemption.devOtp}</p>}
+            {redemption.devOtp && <p className="text-center text-xs text-amber-700">Demo mode: the guest&apos;s code is {redemption.devOtp}. Once SMS is live it goes to their phone.</p>}
           </div>
         ) : lookup?.unit === "points" && (lookup.rewards?.length ?? 0) > 0 && !redeemUnits ? (
           <div className="flex flex-col gap-2">

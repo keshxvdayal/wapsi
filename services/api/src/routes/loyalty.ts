@@ -311,7 +311,7 @@ export async function loyaltyRoutes(app: App, deps: AppDeps) {
       const res = await withTenant(db, ctx.tenantId, (tx) =>
         requestRedemption(tx, { tenantId: ctx.tenantId, ...req.body, actorUserId: ctx.userId }, (guestId, code) => deps.notifier.sendRedemptionOtp(ctx.tenantId, guestId, code)),
       );
-      return { ...res, devOtp: deps.cfg.exposeDevOtp ? res.devOtp : undefined };
+      return { ...res, devOtp: deps.cfg.exposeDevOtp || deps.cfg.demoLoginTargets.length > 0 ? res.devOtp : undefined };
     },
   );
 
