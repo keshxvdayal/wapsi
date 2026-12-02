@@ -1,6 +1,6 @@
 "use client";
 import { Notice, ProgressRing, Skeleton, Switch, useToast } from "@wapsi/ui";
-import { Gift, Minus, Plus, Receipt, Share2, Undo2 } from "lucide-react";
+import { Gift, Minus, Plus, Receipt, Share2, Stamp, Undo2 } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { api, errorMessage, istDate, LocaleToggle, rupees, useApi, useLocale } from "@/lib/client";
@@ -98,6 +98,15 @@ export default function WalletPage() {
             </div>
           )}
         </div>
+        {d.unit === "stamps" && d.next && (
+          <ol aria-label={`${d.balance} stamps collected`} className="relative mt-5 flex flex-wrap gap-2">
+            {Array.from({ length: Math.min(12, d.next.needed > 0 ? d.balance + d.next.needed : Math.max(d.balance, 1)) }, (_, i) => (
+              <li key={i} className={`flex size-10 items-center justify-center rounded-full ${i < d.balance ? "bg-white text-brand-700 shadow-md" : "border-2 border-dashed border-white/40 text-white/40"}`}>
+                {i < d.balance ? <Stamp className="size-5" /> : <span className="text-xs font-semibold">{i + 1}</span>}
+              </li>
+            ))}
+          </ol>
+        )}
         {d.next && (
           <div className="relative mt-5 rounded-xl bg-white/10 px-4 py-3 text-sm backdrop-blur">
             {d.next.needed === 0 ? (

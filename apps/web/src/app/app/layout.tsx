@@ -52,13 +52,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const load = useCallback(async () => {
     try {
-      const me = await api.get<{ userId: string; tenantId: string | null; role: string }>("/me");
+      const me = await api.get<{ userId: string; tenantId: string | null; role: string; memberships: { tenant_id: string; role: string; org_name: string }[] }>("/me");
       if (!me.tenantId) return router.replace("/onboarding");
       const [o, b] = await Promise.all([
         api.get<{ org: SessionData["org"]; brands: SessionData["brands"]; outlets: SessionData["outlets"] }>("/org"),
         api.get<{ subscription: { planCode: string; planName: string } }>("/billing").catch(() => null),
       ]);
-      setSession({ userId: me.userId, tenantId: me.tenantId, role: me.role, ...o, plan: b ? { code: b.subscription.planCode, name: b.subscription.planName } : null, refresh: load });
+      setSession({ userId: me.userId, tenantId: me.tenantId, role: me.role, memberships: me.memberships ?? [], ...o, plan: b ? { code: b.subscription.planCode, name: b.subscription.planName } : null, refresh: load });
     } catch {
       router.replace("/login");
     }
@@ -122,7 +122,25 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="relative flex h-18 items-center gap-3 px-5 pt-2">
         <span className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-brand-300 to-brand-600 text-sm font-bold text-white shadow-lg ring-1 ring-white/20">W</span>
         <div className="min-w-0">
-          <div className="truncate text-sm font-semibold text-white">{session.org.name}</div>
+          {session.memberships.length > 1 ? (
+            <select
+              aria-label="Switch restaurant"
+              value={session.tenantId}
+              onChange={async (e) => {
+                await api.post("/auth/switch", { tenantId: e.target.value });
+                window.location.href = "/app";
+              }}
+              className="-ml-1 max-w-full truncate rounded-md bg-transparent py-0.5 pr-6 text-sm font-semibold text-white hover:bg-white/10 [&>option]:text-stone-900"
+            >
+              {session.memberships.map((m) => (
+                <option key={m.tenant_id} value={m.tenant_id}>
+                  {m.org_name}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <div className="truncate text-sm font-semibold text-white">{session.org.name}</div>
+          )}
           <div className="truncate text-xs text-white/50">
             {session.outlets.length} outlet{session.outlets.length === 1 ? "" : "s"} · {session.plan?.name ?? "Free"}
           </div>

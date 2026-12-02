@@ -50,6 +50,10 @@ const en = {
   "wallet.balance": "Your balance",
   "wallet.next": "Next reward",
   "join.title": "Join rewards",
+  "collect.title": "Collect your reward",
+  "collect.button": "Collect",
+  "collect.stamp": "stamp",
+  "collect.done": "Added to your card",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -100,6 +104,10 @@ const hi: Record<MessageKey, string> = {
   "wallet.balance": "आपका बैलेंस",
   "wallet.next": "अगला रिवॉर्ड",
   "join.title": "रिवॉर्ड्स से जुड़ें",
+  "collect.title": "अपना रिवॉर्ड लें",
+  "collect.button": "लें",
+  "collect.stamp": "स्टैम्प",
+  "collect.done": "आपके कार्ड में जुड़ गया",
 };
 
 const dicts: Record<Locale, Record<MessageKey, string>> = { en, hi };

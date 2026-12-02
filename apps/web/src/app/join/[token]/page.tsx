@@ -10,7 +10,7 @@ function JoinInner() {
   const { token } = useParams<{ token: string }>();
   const ref = useSearchParams().get("ref") ?? undefined;
   const info = useApi<{ restaurant: string; outlet: string; signupBonus: number; notice: string }>(`/public/join/${token}`, [token]);
-  const [f, setF] = useState({ phone: "", name: "", birthday: "", agree: false, marketing: true });
+  const [f, setF] = useState({ phone: "", name: "", birthday: "", agree: false, marketing: false });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

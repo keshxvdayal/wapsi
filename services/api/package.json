@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p .",
     "openapi": "tsx scripts/openapi.ts",
-    "seed:demo": "tsx scripts/seed-demo.ts"
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "seed:stamp-demo": "tsx scripts/seed-stamp-demo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

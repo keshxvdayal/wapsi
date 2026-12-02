@@ -1,7 +1,8 @@
 "use client";
 import { newIdempotencyKey } from "@wapsi/sdk";
 import { Avatar, Badge, Button, Checkbox, cx, Field, Input, Modal, Notice, useToast } from "@wapsi/ui";
-import { CheckCircle2, CloudOff, Crown, Gift, LayoutDashboard, Phone, ReceiptIndianRupee, RotateCcw, Sparkles, TicketPercent } from "lucide-react";
+import { CheckCircle2, CloudOff, Crown, Gift, LayoutDashboard, Phone, QrCode, ReceiptIndianRupee, RotateCcw, Sparkles, TicketPercent } from "lucide-react";
+import { QrImage } from "@/components/QrImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -66,6 +67,51 @@ export default function Counter() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [planId, setPlanId] = useState("");
   const [payBy, setPayBy] = useState<"upi" | "cash" | "card">("upi");
+  // Scan-to-collect: a one-time QR for this bill that the guest scans with their phone.
+  const [scan, setScan] = useState<{ nonce: string; url: string; expiresAt: string; amount: number } | null>(null);
+  const [scanDone, setScanDone] = useState<{ guestName: string | null; earned: number; unit: string | null } | null>(null);
+  const [scanBusy, setScanBusy] = useState(false);
+
+  async function startScan() {
+    const paise = Math.round(Number(amount) * 100);
+    if (!paise) return setError("Enter the bill amount");
+    setScanBusy(true);
+    setError(null);
+    try {
+      const c = await api.post<{ nonce: string; url: string; expiresAt: string }>("/counter/claims", { outletId, totalPaise: paise });
+      setScanDone(null);
+      setScan({ ...c, amount: paise });
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setScanBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!scan || scanDone) return;
+    const id = setInterval(async () => {
+      if (Date.now() > Date.parse(scan.expiresAt)) return clearInterval(id);
+      try {
+        const st = await api.get<{ claimed: boolean; guestName?: string | null; earned?: number; unit?: string | null }>(`/counter/claims/${scan.nonce}?outletId=${outletId}`);
+        if (st.claimed) {
+          const who = st.guestName ?? "Guest";
+          setScanDone({ guestName: who, earned: st.earned ?? 0, unit: st.unit ?? null });
+          setRecent((x) => [{ at: Date.now(), name: who, amount: scan.amount, earned: st.earned ?? 0 }, ...x].slice(0, 8));
+        }
+      } catch {
+        /* keep polling; the guest may still be typing */
+      }
+    }, 2000);
+    return () => clearInterval(id);
+  }, [scan, scanDone, outletId]);
+
+  function closeScan() {
+    const finished = Boolean(scanDone);
+    setScan(null);
+    setScanDone(null);
+    if (finished) reset();
+  }
 
   useEffect(() => {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -402,6 +448,11 @@ export default function Counter() {
               <Button size="lg" loading={busy} disabled={!amount} className="h-14 text-lg">
                 {t("counter.record")}
               </Button>
+              {!digits && (
+                <Button type="button" variant="secondary" size="lg" loading={scanBusy} disabled={!amount} onClick={startScan} icon={<QrCode className="size-5" />} className="h-12">
+                  Guest scans QR instead
+                </Button>
+              )}
             </form>
           )}
         </div>
@@ -433,7 +484,29 @@ export default function Counter() {
             Ask every guest: &ldquo;Can I add your number for rewards?&rdquo; It takes 5 seconds and they get a joining bonus today.
           </div>
         </aside>
-      </main>
+            <Modal open={Boolean(scan)} onClose={closeScan} title={scanDone ? "Collected" : "Ask the guest to scan"} footer={<Button variant={scanDone ? "primary" : "secondary"} onClick={closeScan}>{scanDone ? "Next guest" : "Cancel"}</Button>}>
+        {scan && !scanDone && (
+          <div className="flex flex-col items-center gap-3 text-center">
+            <QrImage url={scan.url} size={240} label="Scan to collect your reward" />
+            <p className="text-sm text-stone-600">
+              Bill of <strong>{rupees(scan.amount)}</strong>. The guest scans with their phone camera and enters their number. Works once, for 10 minutes.
+            </p>
+            <p className="flex items-center gap-2 text-xs text-stone-500">
+              <span className="size-2 animate-pulse rounded-full bg-brand-500" /> Waiting for the guest…
+            </p>
+          </div>
+        )}
+        {scanDone && (
+          <div className="flex flex-col items-center gap-2 py-4 text-center">
+            <CheckCircle2 className="size-12 text-emerald-600" />
+            <p className="font-display text-5xl">{scanDone.guestName}</p>
+            <p className="text-stone-600">{scanDone.earned > 0
+                ? `collected ${scanDone.unit === "paise" ? rupees(scanDone.earned) + " cashback" : `${scanDone.earned} ${scanDone.unit === "stamps" ? (scanDone.earned === 1 ? "stamp" : "stamps") : "points"}`} for this visit.`
+                : "scanned. They visited very recently, so it's waiting for your review under Bills."}</p>
+          </div>
+        )}
+      </Modal>
+    </main>
 
       <Modal
         open={redeemOpen}

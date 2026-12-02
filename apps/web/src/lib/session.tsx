@@ -17,6 +17,8 @@ export interface SessionData {
   brands: { id: string; name: string }[];
   outlets: Outlet[];
   plan: { code: string; name: string } | null;
+  /** Every restaurant this user belongs to (for the switcher). */
+  memberships: { tenant_id: string; role: string; org_name: string }[];
   refresh: () => Promise<void>;
 }
 

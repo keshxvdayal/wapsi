@@ -20,6 +20,7 @@ import { reportRoutes } from "./routes/reports.js";
 import { publicRoutes } from "./routes/public.js";
 import { growthRoutes } from "./routes/growth.js";
 import { commerceRoutes } from "./routes/commerce.js";
+import { claimRoutes } from "./routes/claims.js";
 
 export type Auth =
   | { kind: "user"; userId: string; sessionId: string; tenantId: string | null; role: Role | null; outletId: string | null; isStaffAdmin: boolean }
@@ -184,6 +185,7 @@ export async function buildApp(deps: AppDeps, opts: { logger?: boolean; docs?: b
     await publicRoutes(v1, deps);
     await growthRoutes(v1, deps);
     await commerceRoutes(v1, deps);
+    await claimRoutes(v1, deps);
   }, { prefix: "/v1" });
 
   return app;
