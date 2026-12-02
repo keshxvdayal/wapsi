@@ -1,0 +1,32 @@
+# Render Blueprint: the API (Docker). Dashboard → New → Blueprint → pick this repo.
+# Secrets are `sync: false`: Render asks for them on first deploy; they never live in git.
+services:
+  - type: web
+    name: wapsi-api
+    runtime: docker
+    dockerfilePath: ./infra/docker/api.Dockerfile
+    dockerContext: .
+    region: singapore # closest Render region to India
+    plan: starter # "free" works for a demo but sleeps after 15 min idle (≈1 min to wake)
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_CA_CERT
+        sync: false
+      - key: PII_ENC_KEY
+        sync: false
+      - key: PII_KEY_VERSION
+        value: "1"
+      - key: PII_HASH_PEPPER
+        sync: false
+      - key: TOKEN_SECRET
+        sync: false
+      - key: PUBLIC_WEB_URL
+        sync: false
+      - key: DEMO_LOGIN_EMAILS
+        sync: false
+      # REDIS_URL: optional for the demo. Without it everything works except actually sending a campaign.

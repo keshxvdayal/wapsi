@@ -1,0 +1,18 @@
+# Never bake secrets or local build output into images.
+.env
+.env.*
+!.env.example
+*.crt
+*.pem
+node_modules
+**/node_modules
+.next
+.next-dev
+**/.next
+**/.next-dev
+.turbo
+**/.turbo
+coverage
+exports
+docs/screenshots
+.git
